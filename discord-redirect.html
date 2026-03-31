@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potion Members - Authentication</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #36393f;
+            color: #dcddde;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background: #2f3136;
+            padding: 40px 30px;
+            border-radius: 8px;
+            max-width: 480px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #7289da;
+            margin-bottom: 10px;
+        }
+        .code-box {
+            background: #202225;
+            padding: 18px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 18px;
+            word-break: break-all;
+            margin: 20px 0;
+            border: 2px solid #7289da;
+        }
+        button {
+            background: #7289da;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: #5b6ebe;
+        }
+        button.copied {
+            background: #43b581;
+        }
+        p {
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+        .success {
+            color: #43b581;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #72767d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Potion Members</h1>
+        <p>Authentication Successful!</p>
+        
+        <p>Your authorization code is:</p>
+        
+        <div id="codeBox" class="code-box">
+            Loading...
+        </div>
+
+        <button id="copyBtn">📋 Copy Code</button>
+
+        <p class="success" id="status"></p>
+
+        <div class="footer">
+            Paste this code in Discord with the command:<br>
+            <strong>!auth YOUR_CODE_HERE</strong><br><br>
+            Code expires in 10 minutes.
+        </div>
+    </div>
+
+    <script>
+        // Get the code from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        let code = urlParams.get('code');
+
+        const codeBox = document.getElementById('codeBox');
+        const copyBtn = document.getElementById('copyBtn');
+        const status = document.getElementById('status');
+
+        if (code) {
+            // Make it look "randomized" with Potion Members flavor
+            const displayCode = `potion-${code.substring(0, 8)}...${code.substring(code.length-6)}`;
+            codeBox.textContent = displayCode;
+            
+            // Store full code for copying
+            window.fullCode = code;
+        } else {
+            codeBox.textContent = "No code received. Try again.";
+            copyBtn.style.display = "none";
+        }
+
+        // Copy button with nice feedback
+        copyBtn.addEventListener('click', () => {
+            if (!window.fullCode) return;
+            
+            navigator.clipboard.writeText(window.fullCode).then(() => {
+                copyBtn.textContent = "✅ Copied!";
+                copyBtn.classList.add('copied');
+                status.textContent = "Code copied to clipboard!";
+                
+                setTimeout(() => {
+                    copyBtn.textContent = "📋 Copy Code";
+                    copyBtn.classList.remove('copied');
+                    status.textContent = "";
+                }, 2500);
+            });
+        });
+    </script>
+</body>
+</html>
