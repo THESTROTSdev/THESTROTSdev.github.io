@@ -1,9 +1,9 @@
 {
     "owner": {
-        "username": "github-username",
+        "username": "THESTROTSdev",
         "email": "[email protected]"
     },
     "records": {
-        "CNAME": "github-username.github.io"
+        "CNAME": "https://thestrotsdev.github.io/"
     }
 }
